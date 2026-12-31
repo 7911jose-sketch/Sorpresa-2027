@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f8dce8">
+<title>Una pregunta especial 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body {
+  background: linear-gradient(145deg, #fff5f8, #f9dce8, #f5c6d9);
+  color: #a64d72;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  position: relative;
+  overflow: hidden;
+}
+
+.card {
+  width: 100%;
+  max-width: 390px;
+  padding: 26px 18px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 26px;
+  box-shadow: 0 14px 42px rgba(190, 100, 140, 0.14);
+  position: relative;
+  z-index: 2;
+  animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.subtitle {
+  font-size: 10.5px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #cf82a2;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 12vw, 54px);
+  font-weight: 400;
+  color: #c75b88;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.bouquet {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  aspect-ratio: 300 / 245;
+  display: block;
+  margin: 0 auto 8px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.question {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 6.2vw, 27px);
+  line-height: 1.35;
+  color: #a74370;
+  margin: 10px 0 8px;
+}
+
+.description {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #c17c9a;
+  margin-bottom: 22px;
+  font-weight: 300;
+  padding: 0 6px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  position: relative;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 32px;
+  min-height: 48px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15.5px;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.yes {
+  background: linear-gradient(135deg, #e99ab9, #ce6392);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(206, 99, 146, 0.32);
+}
+
+.yes:active {
+  transform: scale(0.96);
+}
+
+.no {
+  background: #f7e0e9;
+  color: #bd7796;
+  border: 1px solid #efc7d8;
+  z-index: 10;
+}
+
+.footer {
+  margin-top: 22px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 24px;
+  color: #d28ba7;
+}
+
+/* Celebración */
+#celebration {
+  display: none;
+  text-align: center;
+  width: 100%;
+  max-width: 390px;
+  padding: 24px 16px;
+  position: relative;
+  z-index: 3;
+  animation: appear 0.8s ease;
+}
+
+#celebration h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 13vw, 68px);
+  font-weight: 400;
+  color: #c65386;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.year {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(68px, 21vw, 98px);
+  font-weight: 700;
+  color: #d46c9a;
+  text-shadow: 3px 4px 0 #f4c5d8;
+  line-height: 1.15;
+}
+
+.love-message {
+  font-family: 'Playfair Display', serif;
+  color: #a64d72;
+  font-size: clamp(17px, 4.8vw, 19.5px);
+  line-height: 1.65;
+  margin: 18px 0;
+}
+
+.hearts {
+  font-size: 32px;
+  letter-spacing: 6px;
+  animation: float 2s infinite ease-in-out;
+}
+
+.confetti {
+  position: fixed;
+  top: -16px;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105dvh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Flores decorativas de fondo */
+.decoration {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.35;
+  animation: float 4s infinite ease-in-out;
+  pointer-events: none;
+  user-select: none;
+}
+
+.d1 { top: 6%; left: 6%; }
+.d2 { top: 10%; right: 6%; animation-delay: 1s; }
+.d3 { bottom: 8%; left: 7%; animation-delay: 2s; }
+.d4 { bottom: 7%; right: 7%; animation-delay: 1.5s; }
+
+@media (max-height: 680px) {
+  .card { padding: 18px 14px 16px; }
+  .bouquet { max-width: 200px; }
+  .description { margin-bottom: 14px; font-size: 13px; }
+  .footer { margin-top: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page" id="mainPage">
+
+  <span class="decoration d1" aria-hidden="true">🌸</span>
+  <span class="decoration d2" aria-hidden="true">🌷</span>
+  <span class="decoration d3" aria-hidden="true">🌺</span>
+  <span class="decoration d4" aria-hidden="true">🌸</span>
+
+  <section class="card" id="questionCard">
+
+    <div class="subtitle">Una pregunta del corazón</div>
+
+    <h1>Para ti...</h1>
+
+    <!-- Ramo de flores rosadas -->
+    <svg class="bouquet" viewBox="0 0 300 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ramo de flores rosadas">
+      <defs>
+        <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffe1ed"/>
+          <stop offset="100%" stop-color="#df83a8"/>
+        </linearGradient>
+
+        <linearGradient id="darkPink" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f5b4cc"/>
+          <stop offset="100%" stop-color="#c95889"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Tallos -->
+      <g stroke="#b982a0" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M150 225 Q110 160 85 95"/>
+        <path d="M150 225 Q150 155 150 75"/>
+        <path d="M150 225 Q195 155 220 95"/>
+        <path d="M150 225 Q110 170 125 115"/>
+        <path d="M150 225 Q185 175 180 115"/>
+      </g>
+
+      <!-- Hojas -->
+      <g fill="#d68eaa">
+        <path d="M125 180 Q80 150 95 135 Q125 143 125 180"/>
+        <path d="M175 180 Q220 145 215 130 Q185 145 175 180"/>
+        <path d="M140 155 Q105 125 110 110 Q135 120 140 155"/>
+        <path d="M165 155 Q195 120 190 105 Q170 125 165 155"/>
+      </g>
+
+      <!-- Tulipán izquierdo -->
+      <path d="M85 105 Q60 95 65 65 Q75 75 85 82 Q90 60 100 55 Q105 85 85 105Z"
+            fill="url(#petal)" stroke="#d77c9f" stroke-width="1.5"/>
+
+      <!-- Tulipán derecho -->
+      <path d="M220 105 Q195 90 200 60 Q210 72 220 80 Q230 55 240 60 Q245 90 220 105Z"
+            fill="url(#darkPink)" stroke="#d77c9f" stroke-width="1.5"/>
+
+      <!-- Peonía izquierda -->
+      <g transform="translate(112 105)">
+        <circle r="27" fill="#e99db9"/>
+        <g fill="url(#petal)" stroke="#d77c9f" stroke-width="1">
+          <ellipse cy="-15" rx="11" ry="16"/>
+          <ellipse cy="15" rx="11" ry="16"/>
+          <ellipse cx="-15" rx="16" ry="11"/>
+          <ellipse cx="15" rx="16" ry="11"/>
+          <ellipse cx="-11" cy="-11" rx="11" ry="15" transform="rotate(-45 -11 -11)"/>
+          <ellipse cx="11" cy="11" rx="11" ry="15" transform="rotate(-45 11 11)"/>
+        </g>
+        <circle r="8" fill="#d76b98"/>
+        <circle r="3" fill="#ffe0eb"/>
+      </g>
+
+      <!-- Rosa central -->
+      <g transform="translate(150 73)">
+        <circle r="32" fill="#e58caf"/>
+        <g fill="url(#petal)" stroke="#d77c9f" stroke-width="1">
+          <ellipse cy="-16" rx="12" ry="18"/>
+          <ellipse cy="16" rx="12" ry="18"/>
+          <ellipse cx="-16" rx="18" ry="12"/>
+          <ellipse cx="16" rx="18" ry="12"/>
+          <ellipse cx="-12" cy="-12" rx="12" ry="16" transform="rotate(-45 -12 -12)"/>
+          <ellipse cx="12" cy="-12" rx="12" ry="16" transform="rotate(45 12 -12)"/>
+        </g>
+        <path d="M-8 0 Q-12 -13 0 -13 Q14 -10 7 3 Q0 12 -7 5 Q-12 0 0 -5"
+              fill="#c95889" stroke="#fff0f5" stroke-width="1"/>
+      </g>
+
+      <!-- Peonía derecha -->
+      <g transform="translate(188 111)">
+        <circle r="25" fill="#f0b0c8"/>
+        <g fill="#f8d3e1" stroke="#d77c9f" stroke-width="1">
+          <ellipse cy="-13" rx="10" ry="16"/>
+          <ellipse cy="13" rx="10" ry="16"/>
+          <ellipse cx="-13" rx="16" ry="10"/>
+          <ellipse cx="13" rx="16" ry="10"/>
+          <ellipse cx="-9" cy="-9" rx="10" ry="14"/>
+          <ellipse cx="9" cy="9" rx="10" ry="14"/>
+        </g>
+        <circle r="7" fill="#d46b96"/>
+      </g>
+
+      <!-- Papel del ramo -->
+      <path d="M75 140 L150 235 L225 140 Q150 165 75 140Z"
+            fill="#f7dce7" opacity=".75" stroke="#d995b0" stroke-width="2"/>
+
+      <!-- Cinta -->
+      <path d="M150 200 Q130 180 118 195 Q125 212 150 205 Q175 212 182 195 Q170 180 150 200Z"
+            fill="#d8759e"/>
+      <circle cx="150" cy="200" r="6" fill="#f8c8d9"/>
+    </svg>
+
+    <p class="question">
+      ¿Quieres pasar el 2027 juntos?
+    </p>
+
+    <p class="description">
+      Me encantaría compartir muchos momentos contigo 💗
+    </p>
+
+    <div class="buttons">
+      <button type="button" class="yes" id="yesBtn">¡Sí! 💗</button>
+      <button type="button" class="no" id="noBtn" aria-label="No (botón travieso)">No</button>
+    </div>
+
+    <div class="footer">
+      Con mucho cariño...
+    </div>
+
+  </section>
+
+  <!-- Pantalla de celebración -->
+  <section id="celebration">
+    <div class="hearts" aria-hidden="true">💗 🌷 💗</div>
+
+    <h2>¡Sabía que dirías que sí!</h2>
+
+    <div class="year">2027</div>
+
+    <p class="love-message">
+      ¡Entonces tenemos 365 nuevas oportunidades
+      para crear recuerdos juntos! 💕
+      <br><br>
+      Que sea un año lleno de amor,
+      risas y momentos inolvidables.
+    </p>
+
+    <div class="hearts" aria-hidden="true">🌸 💖 🌸</div>
+  </section>
+
+</main>
+
+<script>
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const questionCard = document.getElementById('questionCard');
+const celebration = document.getElementById('celebration');
+
+// Botón NO: escapa dentro de los márgenes seguros del celular.
+function moveNoButton() {
+  const marginX = 16;
+  const marginTop = 24;
+  const marginBottom = 32;
+
+  const rect = noBtn.getBoundingClientRect();
+  const width = rect.width || noBtn.offsetWidth;
+  const height = rect.height || noBtn.offsetHeight;
+
+  const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+
+  const maxX = Math.max(marginX, vw - width - marginX);
+  const maxY = Math.max(marginTop, vh - height - marginBottom);
+
+  const randomX = marginX + Math.random() * (maxX - marginX);
+  const randomY = marginTop + Math.random() * (maxY - marginTop);
+
+  noBtn.style.position = 'fixed';
+  noBtn.style.left = randomX + 'px';
+  noBtn.style.top = randomY + 'px';
+  noBtn.style.zIndex = '100';
+}
+
+noBtn.addEventListener('pointerenter', function(e) {
+  if (e.pointerType === 'mouse') {
+    moveNoButton();
+  }
+});
+
+noBtn.addEventListener('pointerdown', function(e) {
+  e.preventDefault();
+  moveNoButton();
+});
+
+noBtn.addEventListener('click', function(e) {
+  e.preventDefault();
+  moveNoButton();
+});
+
+// Celebración al presionar SÍ.
+yesBtn.addEventListener('click', function() {
+  questionCard.style.display = 'none';
+  noBtn.style.display = 'none';
+  celebration.style.display = 'block';
+  createConfetti();
+});
+
+// Lluvia de confeti rosa y dorado optimizada para celular.
+function createConfetti() {
+  const colors = [
+    '#f5a9c5',
+    '#e77ba7',
+    '#d85b91',
+    '#ffd6e5',
+    '#f5c66b',
+    '#e9b94f',
+    '#ffffff'
+  ];
+
+  const totalPieces = window.innerWidth < 500 ? 95 : 140;
+
+  for (let i = 0; i < totalPieces; i++) {
+    const piece = document.createElement('div');
+    piece.classList.add('confetti');
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (Math.random() * 7 + 5) + 'px';
+    piece.style.height = (Math.random() * 9 + 5) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (Math.random() * 2.8 + 2.8) + 's';
+    piece.style.animationDelay = Math.random() * 1.8 + 's';
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => {
+      piece.remove();
+    }, 7500);
+  }
+}
+
+window.addEventListener('resize', function() {
+  if (noBtn.style.position === 'fixed') {
+    moveNoButton();
+  }
+});
+</script>
+
+</body>
+</html>
